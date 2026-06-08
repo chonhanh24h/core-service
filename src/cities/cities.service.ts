@@ -8,7 +8,7 @@ export class CitiesService {
   constructor(@InjectModel(City.name) private cityModel: Model<City>) {}
 
   async findAll(): Promise<City[]> {
-    return this.cityModel.find({ status: 1 }).sort({ order: 1 }).exec();
+    return this.cityModel.find({ status: 1, level: 1 }).sort({ order: 1 }).exec();
   }
 
   async findByParentId(parentId: string): Promise<City[]> {
