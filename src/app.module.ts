@@ -5,6 +5,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { CategoriesModule } from './categories/categories.module';
 import { CitiesModule } from './cities/cities.module';
+import { MessagesModule } from './messages/messages.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { CitiesModule } from './cities/cities.module';
     }),
     CategoriesModule,
     CitiesModule,
+    MessagesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
