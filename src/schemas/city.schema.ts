@@ -23,3 +23,6 @@ export class City extends Document {
 }
 
 export const CitySchema = SchemaFactory.createForClass(City);
+
+CitySchema.index({ status: 1, level: 1, order: 1 });
+CitySchema.index({ parent_id: 1, status: 1, order: 1 });

@@ -26,3 +26,6 @@ export class Category extends Document {
 }
 
 export const CategorySchema = SchemaFactory.createForClass(Category);
+
+CategorySchema.index({ status: 1 });
+CategorySchema.index({ parent_id: 1, status: 1 });
