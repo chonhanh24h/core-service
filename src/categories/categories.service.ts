@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Model, UpdateQuery } from 'mongoose';
 import { Category } from '../schemas/category.schema';
 
 @Injectable()
@@ -21,18 +21,21 @@ export class CategoriesService {
     return this.categoryModel.findById(id).exec();
   }
 
-  async create(createCategoryDto: any): Promise<Category> {
+  async create(createCategoryDto: Partial<Category>): Promise<Category> {
     const createdCategory = new this.categoryModel(createCategoryDto);
     return createdCategory.save();
   }
 
-  async update(id: string, updateCategoryDto: any): Promise<Category | null> {
+  async update(
+    id: string,
+    updateCategoryDto: UpdateQuery<Category>,
+  ): Promise<Category | null> {
     return this.categoryModel
       .findByIdAndUpdate(id, updateCategoryDto, { new: true })
       .exec();
   }
 
-  async remove(id: string): Promise<any> {
+  async remove(id: string): Promise<Category | null> {
     return this.categoryModel.findByIdAndDelete(id).exec();
   }
 }

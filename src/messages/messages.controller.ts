@@ -1,14 +1,16 @@
 import { Controller, Get } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import { MessagesService } from './messages.service';
+import { Message } from '../schemas/message.schema';
+import { UpdateQuery } from 'mongoose';
 
 @Controller()
 export class MessagesController {
-  constructor(private readonly messagesService: MessagesService) { }
+  constructor(private readonly messagesService: MessagesService) {}
 
   @MessagePattern({ cmd: 'get_all_messages' })
-  async findAll(@Payload() query: any) {
-    return this.messagesService.findAll(query);
+  async findAll(@Payload() query: Record<string, unknown>) {
+    return this.messagesService.findAll(query || {});
   }
 
   @Get(':id')
@@ -18,12 +20,14 @@ export class MessagesController {
   }
 
   @MessagePattern({ cmd: 'create_message' })
-  async create(@Payload() createMessageDto: any) {
+  async create(@Payload() createMessageDto: Partial<Message>) {
     return this.messagesService.create(createMessageDto);
   }
 
   @MessagePattern({ cmd: 'update_message' })
-  async update(@Payload() data: any) {
+  async update(
+    @Payload() data: { id: string; updateMessageDto: UpdateQuery<Message> },
+  ) {
     return this.messagesService.update(data.id, data.updateMessageDto);
   }
 
