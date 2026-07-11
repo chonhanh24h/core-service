@@ -7,10 +7,28 @@ import { CategoriesModule } from './categories/categories.module';
 import { CitiesModule } from './cities/cities.module';
 import { MessagesModule } from './messages/messages.module';
 
+import { CacheModule } from '@nestjs/cache-manager';
+import { createKeyv } from '@keyv/redis';
+
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
+    }),
+    CacheModule.registerAsync({
+      isGlobal: true,
+      imports: [ConfigModule],
+      useFactory: (configService: ConfigService) => {
+        return {
+          stores: [
+            createKeyv(
+              configService.get<string>('REDIS_URL') ||
+                'redis://localhost:6379',
+            ),
+          ],
+        };
+      },
+      inject: [ConfigService],
     }),
     MongooseModule.forRootAsync({
       imports: [ConfigModule],
