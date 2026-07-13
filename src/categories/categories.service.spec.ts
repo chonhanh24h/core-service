@@ -1,5 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { CategoriesService } from './categories.service';
+import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { getModelToken } from '@nestjs/mongoose';
 import { Category } from '../schemas/category.schema';
 
@@ -11,6 +12,7 @@ describe('CategoriesService', () => {
       providers: [
         CategoriesService,
         { provide: getModelToken(Category.name), useValue: {} },
+        { provide: CACHE_MANAGER, useValue: {} },
       ],
     }).compile();
 
