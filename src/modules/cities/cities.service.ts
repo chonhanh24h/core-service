@@ -1,14 +1,14 @@
 import { Injectable, Inject } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, UpdateQuery } from 'mongoose';
-import { City } from '../schemas/city.schema';
+import { City } from './city.schema';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import type { Cache } from 'cache-manager';
 import {
   CACHE_KEY_CITIES_PREFIX,
   CACHE_KEY_CITIES_ROOT,
   CACHE_KEY_CITIES_TTL,
-} from './cities.const';
+} from './cities.consts';
 
 @Injectable()
 export class CitiesService {
@@ -40,10 +40,9 @@ export class CitiesService {
   }
 
   async findByParentId(parentId: string): Promise<City[]> {
-    const cacheKey = `cities:all:${parentId}`;
+    const cacheKey = `${CACHE_KEY_CITIES_PREFIX}${parentId}`;
     const cachedCities = await this.cacheManager.get<City[]>(cacheKey);
     if (cachedCities) {
-      console.log('Cities found in cache', cachedCities);
       return cachedCities;
     }
 
@@ -64,7 +63,7 @@ export class CitiesService {
   private async clearCitiesCache(parentId?: string) {
     await this.cacheManager.del(CACHE_KEY_CITIES_ROOT);
     if (parentId) {
-      await this.cacheManager.del(CACHE_KEY_CITIES_PREFIX + parentId);
+      await this.cacheManager.del(`${CACHE_KEY_CITIES_PREFIX}${parentId}`);
     }
   }
 

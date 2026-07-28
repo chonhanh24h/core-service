@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { MessagesService } from './messages.service';
 import { getModelToken } from '@nestjs/mongoose';
-import { Message } from '../schemas/message.schema';
+import { Message } from './message.schema';
 
 describe('MessagesService', () => {
   let service: MessagesService;

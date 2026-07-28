@@ -2,7 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { CategoriesService } from './categories.service';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { getModelToken } from '@nestjs/mongoose';
-import { Category } from '../schemas/category.schema';
+import { Category } from './category.schema';
 
 describe('CategoriesService', () => {
   let service: CategoriesService;

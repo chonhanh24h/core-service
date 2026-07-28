@@ -1,14 +1,14 @@
 import { Injectable, Inject } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, UpdateQuery } from 'mongoose';
-import { Category } from '../schemas/category.schema';
+import { Category } from './category.schema';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import type { Cache } from 'cache-manager';
 import {
   CACHE_KEY_CATEGORIES_PREFIX,
   CACHE_KEY_CATEGORIES_ROOT,
   CACHE_KEY_CATEGORIES_TTL,
-} from './categories.const';
+} from './categories.consts';
 
 @Injectable()
 export class CategoriesService {
@@ -36,7 +36,7 @@ export class CategoriesService {
   }
 
   async findByParentId(parentId: string): Promise<Category[]> {
-    const cacheKey = `categories:all:${parentId}`;
+    const cacheKey = `${CACHE_KEY_CATEGORIES_PREFIX}${parentId}`;
     const cachedCategories = await this.cacheManager.get<Category[]>(cacheKey);
     if (cachedCategories) {
       return cachedCategories;
@@ -58,7 +58,7 @@ export class CategoriesService {
   private async clearCategoriesCache(parentId?: string) {
     await this.cacheManager.del(CACHE_KEY_CATEGORIES_ROOT);
     if (parentId) {
-      await this.cacheManager.del(CACHE_KEY_CATEGORIES_PREFIX + parentId);
+      await this.cacheManager.del(`${CACHE_KEY_CATEGORIES_PREFIX}${parentId}`);
     }
   }
 

@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { CitiesService } from './cities.service';
 import { CitiesController } from './cities.controller';
-import { City, CitySchema } from '../schemas/city.schema';
+import { City, CitySchema } from './city.schema';
 
 @Module({
   imports: [

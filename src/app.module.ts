@@ -3,9 +3,9 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { CategoriesModule } from './categories/categories.module';
-import { CitiesModule } from './cities/cities.module';
-import { MessagesModule } from './messages/messages.module';
+import { CategoriesModule } from './modules/categories/categories.module';
+import { CitiesModule } from './modules/cities/cities.module';
+import { MessagesModule } from './modules/messages/messages.module';
 
 import { CacheModule } from '@nestjs/cache-manager';
 import { createKeyv } from '@keyv/redis';

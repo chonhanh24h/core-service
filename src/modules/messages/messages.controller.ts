@@ -1,7 +1,7 @@
 import { Controller, Get } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import { MessagesService } from './messages.service';
-import { Message } from '../schemas/message.schema';
+import { Message } from './message.schema';
 import { UpdateQuery } from 'mongoose';
 
 @Controller()

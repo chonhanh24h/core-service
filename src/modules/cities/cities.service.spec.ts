@@ -2,7 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { CitiesService } from './cities.service';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { getModelToken } from '@nestjs/mongoose';
-import { City } from '../schemas/city.schema';
+import { City } from './city.schema';
 
 describe('CitiesService', () => {
   let service: CitiesService;

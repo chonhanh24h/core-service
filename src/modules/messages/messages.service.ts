@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, UpdateQuery } from 'mongoose';
-import { Message } from '../schemas/message.schema';
+import { Message } from './message.schema';
 
 @Injectable()
 export class MessagesService {
