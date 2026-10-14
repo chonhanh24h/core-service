@@ -17,7 +17,6 @@ import { createKeyv } from '@keyv/redis';
     }),
     CacheModule.registerAsync({
       isGlobal: true,
-      imports: [ConfigModule],
       useFactory: (configService: ConfigService) => {
         return {
           stores: [
@@ -31,7 +30,6 @@ import { createKeyv } from '@keyv/redis';
       inject: [ConfigService],
     }),
     MongooseModule.forRootAsync({
-      imports: [ConfigModule],
       useFactory: (configService: ConfigService) => ({
         uri: configService.get<string>('MONGODB_URI'),
       }),
