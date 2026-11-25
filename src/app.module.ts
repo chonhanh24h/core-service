@@ -6,6 +6,7 @@ import { AppService } from './app.service';
 import { CategoriesModule } from './modules/categories/categories.module';
 import { CitiesModule } from './modules/cities/cities.module';
 import { MessagesModule } from './modules/messages/messages.module';
+import { LoggerModule } from './common/logger/logger.module';
 
 import { CacheModule } from '@nestjs/cache-manager';
 import { createKeyv } from '@keyv/redis';
@@ -15,6 +16,7 @@ import { createKeyv } from '@keyv/redis';
     ConfigModule.forRoot({
       isGlobal: true,
     }),
+    LoggerModule.forRoot('core-service'),
     CacheModule.registerAsync({
       isGlobal: true,
       useFactory: (configService: ConfigService) => {
